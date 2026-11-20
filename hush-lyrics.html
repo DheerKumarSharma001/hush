@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hush · lyrics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Caveat:wght@600&family=Playfair+Display:ital,wght@1,500&family=Space+Mono&family=Pacifico&display=swap">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+<style>
+:root{--bg:#EFEAFF;--ink:#231B4D;--card:#fff;--edge:#231B4D;--mute:#6E6890;--pink:#FF5C8A;--butter:#FFD75E;--mint:#4FD1A5;--violet:#6C4CFF;
+--ui:'Bricolage Grotesque',system-ui,sans-serif;--serif:'Newsreader',Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#17132E;--ink:#F3EEFF;--card:#231D45;--edge:#6C5FD6;--mute:#9C94C8}}
+:root[data-theme="light"]{--bg:#EFEAFF;--ink:#231B4D;--card:#fff;--edge:#231B4D;--mute:#6E6890}
+:root[data-theme="dark"]{--bg:#17132E;--ink:#F3EEFF;--card:#231D45;--edge:#6C5FD6;--mute:#9C94C8}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-weight:500;line-height:1.45;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+[hidden]{display:none!important}
+.app{max-width:1080px;margin:0 auto;padding:24px 22px 70px;display:grid;grid-template-columns:300px 1fr;gap:40px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:30px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo i{color:var(--pink);animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-14deg) scale(1.12)}}
+form{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--edge);border-radius:99px;padding:6px 8px 6px 18px;box-shadow:4px 4px 0 var(--edge)}
+form:focus-within{border-color:var(--violet)}
+input{flex:1;background:none;border:0;outline:0;font:inherit;color:var(--ink);font-size:16px;min-width:0}
+input::placeholder{color:var(--mute)}
+.go{width:38px;height:38px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center}
+.go:hover{background:var(--pink)}
+.seg{display:flex;border:3px solid var(--edge);border-radius:99px;overflow:hidden;background:var(--card);box-shadow:4px 4px 0 var(--edge)}
+.seg button{padding:8px 14px;font-size:14px;display:flex;gap:7px;align-items:center}
+.seg button.on{background:var(--butter);color:#231B4D}
+
+aside{position:sticky;top:20px;align-self:start}
+svg.art{width:100%;height:auto;display:block;overflow:visible}
+.art .spin{transform-origin:150px 168px;animation:spin 14s linear infinite}
+.playing .art .spin{animation-duration:3s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.art .bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.art .blob{transform-origin:150px 150px;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.04)}}
+.art .note{opacity:0;animation:rise 5s ease-in infinite}
+.art .note:nth-of-type(2){animation-delay:1.6s}.art .note:nth-of-type(3){animation-delay:3.2s}
+@keyframes rise{0%{opacity:0;transform:translateY(24px) rotate(-8deg)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px) rotate(10deg)}}
+.art .spark{transform-box:fill-box;transform-origin:center;animation:tw 2.2s ease-in-out infinite}
+.art .spark:nth-of-type(2n){animation-delay:.9s}
+@keyframes tw{0%,100%{transform:scale(.3) rotate(0)}50%{transform:scale(1) rotate(45deg)}}
+.art .bar{transform-box:fill-box;transform-origin:bottom;animation:eq 1.6s ease-in-out infinite}
+.playing .art .bar{animation-duration:.6s}
+.art .bar:nth-child(2){animation-delay:.25s}.art .bar:nth-child(3){animation-delay:.5s}.art .bar:nth-child(4){animation-delay:.1s}.art .bar:nth-child(5){animation-delay:.4s}
+@keyframes eq{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+
+.meta{margin-top:20px;background:var(--card);border:3px solid var(--edge);border-radius:18px;padding:16px;box-shadow:5px 5px 0 var(--edge)}
+.meta h2{font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.15}
+.meta p{color:var(--mute);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tools button,.tools a{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:3px solid var(--edge);border-radius:99px;font-size:13px;color:var(--ink);text-decoration:none;background:var(--card)}
+.tools button:hover,.tools a:hover{background:var(--mint);color:#231B4D}
+.tools .on{background:var(--pink);color:#fff}
+.yt{margin-top:14px;aspect-ratio:16/9;width:100%;border:3px solid var(--edge);border-radius:12px}
+.small{font-size:12px;color:var(--mute);margin-top:10px}
+
+main{min-height:60vh}
+.hero{padding-top:30px}
+.hero h1{font-weight:800;font-size:clamp(34px,6vw,60px);letter-spacing:-.04em;line-height:1}
+.hero h1 span{display:inline-block;animation:pop 2.8s ease-in-out infinite}
+.hero h1 span:nth-child(2){animation-delay:.2s}.hero h1 span:nth-child(3){animation-delay:.4s}
+@keyframes pop{0%,70%,100%{transform:none}35%{transform:translateY(-10px) rotate(-3deg)}}
+.hero p{color:var(--mute);margin:14px 0 18px;max-width:42ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{padding:8px 15px;border:3px solid var(--edge);border-radius:99px;background:var(--card);font-size:14px}
+.chips button:nth-child(1):hover{background:var(--butter);color:#231B4D}.chips button:nth-child(2):hover{background:var(--mint);color:#231B4D}.chips button:nth-child(3):hover{background:var(--pink);color:#fff}
+.status{font-weight:800;font-size:22px;padding-top:34px;display:flex;gap:6px;align-items:center}
+.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--violet);margin-right:5px;animation:bounce .9s infinite}
+.dots i:nth-child(2){animation-delay:.15s;background:var(--pink)}.dots i:nth-child(3){animation-delay:.3s;background:var(--butter)}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+.count{color:var(--mute);font-size:14px;margin-bottom:10px}
+.results{display:grid;gap:12px}
+.card{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:10px 14px 10px 10px;background:var(--card);border:3px solid var(--edge);border-radius:16px;box-shadow:4px 4px 0 var(--edge);transition:transform .15s,box-shadow .15s;animation:in .4s both}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--edge)}
+.card img,.card .ph{width:52px;height:52px;border-radius:10px;border:2px solid var(--edge);flex:none;object-fit:cover;background:var(--butter);display:grid;place-items:center;color:#231B4D}
+.card b{display:block;font-weight:800;font-size:17px;line-height:1.2}
+.card span{color:var(--mute);font-size:13px}
+.badge{margin-left:auto;font-size:11px;background:var(--mint);color:#231B4D;border-radius:99px;padding:3px 9px;flex:none}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.lines{font-family:var(--lfont,var(--serif));font-style:var(--lstyle,italic);font-weight:var(--lw,400);font-size:calc(clamp(21px,2.8vw,28px)*var(--lscale,1));line-height:var(--llh,1.55);max-width:34ch}
+.center .lines{margin-inline:auto;text-align:center}
+.lines p{padding:1px 8px;margin-left:-8px;width:fit-content;color:var(--mute);border-radius:8px;transition:opacity .4s,transform .4s;animation:in .5s both}
+.center .lines p{margin-inline:auto}
+.lines p.now{transform:scale(1.05);transform-origin:left center}
+.center .lines p.now{transform-origin:center}
+.lines p.now .w{background:linear-gradient(90deg,var(--violet) var(--f,100%),var(--mute) var(--f,100%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lines p.gap{height:.9em}
+.stage{height:min(64vh,580px);overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.reel{position:relative;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.stage .lines{max-width:100%;font-size:calc(clamp(26px,4vw,44px)*var(--lscale,1))}
+.gear{width:46px;height:46px;border:3px solid var(--edge);border-radius:50%;background:var(--card);box-shadow:4px 4px 0 var(--edge);font-size:17px}
+.gear:hover i{animation:spin 1.2s linear infinite}
+.panel{position:fixed;right:16px;top:84px;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;background:var(--card);border:3px solid var(--edge);border-radius:18px;box-shadow:6px 6px 0 var(--edge);padding:16px;z-index:20;animation:in .25s both}
+.panel h3{font-size:15px;font-weight:800;margin:16px 0 8px}.panel h3:first-child{margin-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{padding:6px 12px;border:2px solid var(--edge);border-radius:99px;font-size:15px;background:var(--bg)}
+.opts button.on{background:var(--violet);color:#fff}
+.opts .sw{width:32px;height:32px;padding:0;border-radius:50%}
+.opts .sw.on{outline:3px solid var(--ink);outline-offset:2px}
+.panel input[type=range]{width:100%;accent-color:var(--violet)}
+.calm .art *,.calm .hero h1 span,.calm .logo i,.calm .dots i{animation:none!important}
+
+.bar2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:24px;font-family:var(--ui)}
+.bar2 button{width:42px;height:42px;border:3px solid var(--edge);border-radius:50%;background:var(--card);font-size:15px}
+.bar2 button:hover{background:var(--butter);color:#231B4D}
+.bar2 #pp{background:var(--violet);color:#fff;width:50px;height:50px}
+.clock{min-width:54px;text-align:center;font-variant-numeric:tabular-nums;font-weight:800}
+.err{font-weight:800;font-size:20px;padding-top:30px}
+@media (max-width:800px){.app{grid-template-columns:1fr;gap:22px}aside{position:static;max-width:300px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header>
+  <div class="logo"><i class="fa-solid fa-headphones-simple"></i>hush</div>
+  <form id="f" role="search">
+    <i class="fa-solid fa-magnifying-glass" style="color:var(--mute)"></i>
+    <input id="q" type="search" placeholder="song, artist, anything" aria-label="Search songs" autocomplete="off">
+    <button class="go" type="submit" aria-label="Search"><i class="fa-solid fa-arrow-right"></i></button>
+  </form>
+  <div class="seg" role="group" aria-label="Lyrics source">
+    <button id="s-lrclib" type="button" class="on"><i class="fa-solid fa-database"></i>LRCLIB</button>
+    <button id="s-ovh" type="button"><i class="fa-solid fa-feather"></i>lyrics.ovh</button>
+  </div>
+  <button id="gear" class="gear" type="button" aria-label="Personalise" title="Personalise"><i class="fa-solid fa-sliders"></i></button>
+</header>
+
+<aside>
+<svg class="art" viewBox="0 0 300 340" aria-hidden="true">
+  <circle cx="160" cy="158" r="128" fill="#231B4D"/>
+  <circle class="blob" cx="150" cy="150" r="128" fill="#FF5C8A" stroke="#231B4D" stroke-width="3"/>
+  
+  <path class="spark" d="M44 70 L47 80 L57 83 L47 86 L44 96 L41 86 L31 83 L41 80Z" fill="#FFD75E" stroke="#231B4D" stroke-width="2"/>
+  <path class="spark" d="M262 190 L264 197 L271 199 L264 201 L262 208 L260 201 L253 199 L260 197Z" fill="#FFD75E" stroke="#231B4D" stroke-width="2"/>
+  <path class="spark" d="M250 60 L252 67 L259 69 L252 71 L250 78 L248 71 L241 69 L248 67Z" fill="#4FD1A5" stroke="#231B4D" stroke-width="2"/>
+  <g class="bob">
+    <g class="spin">
+      <circle cx="150" cy="168" r="84" fill="#231B4D"/>
+      <circle cx="150" cy="168" r="68" fill="none" stroke="#5B4FA8" stroke-width="2"/>
+      <circle cx="150" cy="168" r="55" fill="none" stroke="#5B4FA8" stroke-width="2"/>
+      <circle cx="150" cy="168" r="42" fill="none" stroke="#5B4FA8" stroke-width="2"/>
+      <circle cx="150" cy="168" r="27" fill="#FFD75E" stroke="#231B4D" stroke-width="3"/>
+      <path d="M150 154 L154 163 L164 164 L156 170 L159 180 L150 174 L141 180 L144 170 L136 164 L146 163Z" fill="#4FD1A5" stroke="#231B4D" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M92 130 A70 70 0 0 1 126 102" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <path d="M62 170 C62 58 238 58 238 170" fill="none" stroke="#231B4D" stroke-width="9" stroke-linecap="round"/>
+    <rect x="48" y="156" width="30" height="52" rx="13" fill="#6C4CFF" stroke="#231B4D" stroke-width="3"/>
+    <rect x="222" y="156" width="30" height="52" rx="13" fill="#6C4CFF" stroke="#231B4D" stroke-width="3"/>
+  </g>
+  <g class="note" transform="translate(40 130)"><circle r="8" fill="#231B4D"/><path d="M7 0 V-30 q15 4 11 17" fill="none" stroke="#231B4D" stroke-width="4" stroke-linecap="round"/></g>
+  <g class="note" transform="translate(262 120)"><circle r="8" fill="#FFD75E" stroke="#231B4D" stroke-width="3"/><path d="M7 0 V-30 q15 4 11 17" fill="none" stroke="#231B4D" stroke-width="4" stroke-linecap="round"/></g>
+  <g class="note" transform="translate(206 70)"><circle r="8" fill="#4FD1A5" stroke="#231B4D" stroke-width="3"/><path d="M7 0 V-30 q15 4 11 17" fill="none" stroke="#231B4D" stroke-width="4" stroke-linecap="round"/></g>
+  <g transform="translate(100 296)">
+    <rect class="bar" x="0" y="0" width="12" height="40" rx="6" fill="#FF5C8A" stroke="#231B4D" stroke-width="3"/>
+    <rect class="bar" x="24" y="0" width="12" height="40" rx="6" fill="#FFD75E" stroke="#231B4D" stroke-width="3"/>
+    <rect class="bar" x="48" y="0" width="12" height="40" rx="6" fill="#4FD1A5" stroke="#231B4D" stroke-width="3"/>
+    <rect class="bar" x="72" y="0" width="12" height="40" rx="6" fill="#6C4CFF" stroke="#231B4D" stroke-width="3"/>
+    <rect class="bar" x="96" y="0" width="12" height="40" rx="6" fill="#FF5C8A" stroke="#231B4D" stroke-width="3"/>
+  </g>
+</svg>
+<div class="meta" id="meta" hidden>
+  <h2 id="title"></h2><p id="artist"></p>
+  <div class="tools">
+    <button id="modeBtn" type="button"><i class="fa-solid fa-expand"></i> Focus</button>
+    <a id="ytLink" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> YouTube</a>
+    <button id="embedBtn" type="button" hidden><i class="fa-solid fa-play"></i> Watch here</button>
+  </div>
+  <iframe id="yt" class="yt" hidden title="YouTube player" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <p class="small" id="via"></p>
+</div>
+</aside>
+
+<main id="main">
+  <div class="hero">
+    <h1><span>Words,</span> <span>quietly</span> <span>played.</span></h1>
+    <p>Search any song. Switch lyric sources above if one doesn’t have it.</p>
+    <div class="chips"><button type="button">Dua Lipa New Rules</button><button type="button">Billie Eilish</button><button type="button">Arijit Singh</button></div>
+  </div>
+</main>
+</div>
+<div id="panel" class="panel" hidden role="dialog" aria-label="Personalise"></div>
+
+<script>
+const YT_API_KEY = ""; // optional YouTube Data API v3 key
+const PIPED = ["https://pipedapi.kavin.rocks","https://pipedapi.adminforge.de","https://api.piped.private.coffee"];
+const $ = id => document.getElementById(id);
+const S = {L:[], synced:false, mode:"list", idx:-1, t:0, run:false, last:0, raf:0, src:"lrclib", cur:null, els:[]};
+const el = (tag, txt, cls) => { const n = document.createElement(tag); if (txt != null) n.textContent = txt; if (cls) n.className = cls; return n; };
+const fmt = s => `${s < 0 ? "−" : ""}${Math.floor(Math.abs(s)/60)}:${String(Math.floor(Math.abs(s)%60)).padStart(2,"0")}`;
+const norm = s => s.toLowerCase().replace(/[\(\[].*?[\)\]]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const clean = (title, artist) => title.toLowerCase().startsWith(artist.toLowerCase()+" - ") ? title.slice(artist.length+3) : title;
+const json = async (u, o) => { const r = await fetch(u, o); if (!r.ok) throw new Error(r.status); return r.json(); };
+const status = (html, cls) => { const d = el("div"); d.className = cls || "status"; d.innerHTML = html; $("main").replaceChildren(d); };
+
+/* ---------- search: merge both sources into one long list ---------- */
+document.querySelectorAll(".chips button").forEach(b => b.onclick = () => { $("q").value = b.textContent; $("f").requestSubmit(); });
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const q = $("q").value.trim(); if (!q) return;
+  status('<span class="dots"><i></i><i></i><i></i></span> Searching');
+  const [sug, lrc] = await Promise.allSettled([
+    json("https://api.lyrics.ovh/suggest/" + encodeURIComponent(q)),
+    json("https://lrclib.net/api/search?q=" + encodeURIComponent(q))
+  ]);
+  const seen = new Set(), out = [];
+  const add = e => { const k = norm(e.artist + " " + e.title); if (!seen.has(k)) { seen.add(k); out.push(e); } };
+  if (sug.status === "fulfilled") (sug.value.data || []).forEach(t => add({title:t.title_short || t.title, artist:t.artist.name, cover:t.album && t.album.cover_medium}));
+  if (lrc.status === "fulfilled") lrc.value.filter(t => t.plainLyrics || t.syncedLyrics).forEach(t => add({title:clean(t.trackName, t.artistName), artist:t.artistName, lrc:t, synced:!!t.syncedLyrics}));
+  if (!out.length) return status(sug.status === "rejected" && lrc.status === "rejected" ? "Couldn’t reach the lyric servers. Check your connection and try again." : "Nothing found. Try the artist and song title together.", "err");
+  const m = $("main"), box = el("div", null, "results");
+  out.slice(0, 40).forEach((t, i) => {
+    const b = el("button", null, "card"); b.type = "button"; b.style.animationDelay = Math.min(i*40, 600) + "ms";
+    const pic = t.cover ? Object.assign(el("img"), {src:t.cover, alt:"", loading:"lazy"}) : el("div", null, "ph");
+    if (pic.tagName === "DIV") pic.innerHTML = '<i class="fa-solid fa-music"></i>'; else pic.onerror = () => pic.replaceWith(Object.assign(el("div", null, "ph"), {innerHTML:'<i class="fa-solid fa-music"></i>'}));
+    const txt = el("div"); txt.append(el("b", t.title), el("span", t.artist));
+    b.append(pic, txt); if (t.synced) b.append(el("em", "synced", "badge"));
+    b.onclick = () => openTrack(t); box.append(b);
+  });
+  m.replaceChildren(el("div", `${out.length} songs`, "count"), box);
+});
+
+/* ---------- lyric sources ---------- */
+function parseLRC(t){ const o = []; for (const r of t.split("\n")) { const m = r.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/); if (m) o.push({t:+m[1]*60 + +m[2], text:m[3].trim()}); } return o; }
+const plain = t => t.replace(/\r/g,"").split("\n").map(x => ({t:null, text:x.trim()}));
+const fromLrc = t => t.syncedLyrics ? {L:parseLRC(t.syncedLyrics), synced:true} : t.plainLyrics ? {L:plain(t.plainLyrics), synced:false} : null;
+
+const SOURCES = {
+  lrclib: async e => {
+    let t = e.lrc;
+    if (!t) {
+      const n = e.title.replace(/\s*[\(\[].*?[\)\]]/g,"");
+      try { t = await json(`https://lrclib.net/api/get?artist_name=${encodeURIComponent(e.artist)}&track_name=${encodeURIComponent(n)}`); } catch {}
+      if (!t || !(t.syncedLyrics || t.plainLyrics)) {
+        const r = await json(`https://lrclib.net/api/search?track_name=${encodeURIComponent(n)}&artist_name=${encodeURIComponent(e.artist)}`);
+        t = r.find(x => x.syncedLyrics) || r.find(x => x.plainLyrics);
+      }
+    }
+    return t && fromLrc(t);
+  },
+  ovh: async e => {
+    const n = e.title.replace(/\s*[\(\[].*?[\)\]]/g,"");
+    const d = await json(`https://api.lyrics.ovh/v1/${encodeURIComponent(e.artist)}/${encodeURIComponent(n)}`);
+    return d.lyrics ? {L:plain(d.lyrics.replace(/^Paroles de la chanson.*\n/i,"")), synced:false} : null;
+  }
+};
+const NAMES = {lrclib:"LRCLIB", ovh:"lyrics.ovh"};
+async function getLyrics(e){
+  const order = S.src === "lrclib" ? ["lrclib","ovh"] : ["ovh","lrclib"];
+  for (const k of order) { try { const r = await SOURCES[k](e); if (r && r.L.some(l => l.text)) return {...r, via:k}; } catch {} }
+  return null;
+}
+function setSrc(k){
+  S.src = k; $("s-lrclib").classList.toggle("on", k === "lrclib"); $("s-ovh").classList.toggle("on", k === "ovh");
+  if (S.cur) loadLyrics();
+}
+$("s-lrclib").onclick = () => setSrc("lrclib"); $("s-ovh").onclick = () => setSrc("ovh");
+
+async function openTrack(e){
+  stop(); S.cur = e; S.mode = "list";
+  $("title").textContent = e.title; $("artist").textContent = e.artist; $("meta").hidden = false;
+  $("yt").hidden = true; $("yt").removeAttribute("src"); $("modeBtn").classList.remove("on"); $("modeBtn").innerHTML = '<i class="fa-solid fa-expand"></i> Focus';
+  findVideo(e); loadLyrics();
+}
+async function loadLyrics(){
+  const e = S.cur; stop(); status('<span class="dots"><i></i><i></i><i></i></span> Fetching lyrics');
+  const r = await getLyrics(e); if (e !== S.cur) return;
+  if (!r) { $("via").textContent = ""; return status("No lyrics for this one on either source. Try another version from the list.", "err"); }
+  S.L = r.L; S.synced = r.synced; S.idx = -1; S.t = 0;
+  $("via").textContent = `Lyrics via ${NAMES[r.via]}${r.via !== S.src ? " (fallback)" : ""}${r.synced ? " · synced" : ""}`;
+  render();
+}
+
+/* ---------- views ---------- */
+const words = () => S.L.filter(l => l.text);
+function lineEl(l){
+  const p = el("p", null, l.text ? "" : "gap");
+  if (l.text) {
+    const ws = l.text.split(/\s+/), tot = l.text.replace(/\s+/g,"").length; let c = 0; p._w = [];
+    ws.forEach((w, i) => { const sp = el("span", w, "w"); p.append(sp); if (i < ws.length-1) p.append(" "); p._w.push({s:sp, a:c/tot, b:(c += w.length)/tot}); });
+  }
+  return p;
+}
+function render(){
+  const m = $("main"); S.els = []; S.curP = null;
+  const bar = el("div", null, "bar2");
+  bar.innerHTML = S.synced
+    ? `<button id="pp" type="button" aria-label="Start or pause"><i class="fa-solid fa-play"></i></button><span class="clock" id="clock">0:00</span><button id="m5" type="button" aria-label="Earlier by half a second">−</button><button id="p5" type="button" aria-label="Later by half a second">+</button><span class="small">press play as your video starts</span>`
+    : `<button id="back" type="button" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button><button id="fwd" type="button" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button><span class="small">no timestamps · use ← →</span>`;
+  const box = el("div", null, "lines");
+  S.L.forEach((l, i) => { const p = lineEl(l); if (S.mode === "list") p.style.animationDelay = Math.min(i*25, 1000) + "ms"; box.append(p); if (l.text) S.els.push(p); });
+  if (S.mode === "focus") { const st = el("div", null, "stage"), reel = el("div", null, "reel"); reel.append(box); st.append(reel); m.replaceChildren(st, bar); S.reel = reel; S.idx = Math.max(S.idx, 0); }
+  else { m.replaceChildren(box, bar); S.reel = null; }
+  const H = {pp:toggle, m5:() => nudge(-.5), p5:() => nudge(.5), back:() => step(-1), fwd:() => step(1)};
+  Object.keys(H).forEach(k => { if ($(k)) $(k).onclick = H[k]; });
+  show(true);
+}
+function show(first){
+  S.els.forEach((p, k) => { p.classList.toggle("now", k === S.idx); p.style.opacity = S.mode === "focus" ? Math.max(.1, 1 - Math.abs(k - S.idx)*.2) : ""; });
+  const cp = S.els[S.idx]; S.curP = cp || null;
+  if (S.mode === "focus" && S.reel && cp) S.reel.style.transform = `translateY(${S.reel.parentElement.clientHeight/2 - (cp.offsetTop + cp.offsetHeight/2)}px)`;
+  else if (!first && cp) cp.scrollIntoView({block:"center", behavior:"smooth"});
+  sweep();
+}
+function sweep(){
+  const cp = S.curP; if (!cp || !cp._w) return;
+  let p = 1;
+  if (S.run && S.synced && S.sweep !== false) {
+    const W = words(), a = W[S.idx].t, b = W[S.idx+1] ? W[S.idx+1].t : a + 4;
+    const dur = Math.min(b - a, Math.max(1, cp._w.length*.45));
+    p = Math.min(1, Math.max(0, (S.t - a)/dur));
+  }
+  cp._w.forEach(w => w.s.style.setProperty("--f", Math.min(1, Math.max(0, (p - w.a)/(w.b - w.a)))*100 + "%"));
+}
+function step(d){ const W = words(); S.idx = Math.min(Math.max(S.idx + d, 0), W.length-1); if (S.synced && W[S.idx]) S.t = W[S.idx].t; show(); }
+function nudge(d){ S.t += d; tick(true); }
+function toggle(){ S.run ? stop() : start(); }
+function start(){ S.run = true; S.last = performance.now(); $("app").classList.add("playing"); if ($("pp")) $("pp").innerHTML = '<i class="fa-solid fa-pause"></i>'; S.raf = requestAnimationFrame(loop); }
+function stop(){ S.run = false; cancelAnimationFrame(S.raf); $("app").classList.remove("playing"); if ($("pp")) $("pp").innerHTML = '<i class="fa-solid fa-play"></i>'; sweep(); }
+function loop(now){ S.t += (now - S.last)/1000; S.last = now; tick(); if (S.run) S.raf = requestAnimationFrame(loop); }
+function tick(force){
+  const W = words(); let i = -1;
+  for (let k = 0; k < W.length; k++) { if (W[k].t <= S.t) i = k; else break; }
+  if ($("clock")) $("clock").textContent = fmt(S.t);
+  if (i !== S.idx || force) { S.idx = Math.max(i, 0); show(); } else sweep();
+}
+$("modeBtn").onclick = () => {
+  S.mode = S.mode === "list" ? "focus" : "list"; const wasRun = S.run; stop();
+  $("modeBtn").classList.toggle("on", S.mode === "focus");
+  $("modeBtn").innerHTML = S.mode === "focus" ? '<i class="fa-solid fa-list"></i> List' : '<i class="fa-solid fa-expand"></i> Focus';
+  if (S.L.length) { render(); if (wasRun) start(); }
+};
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || !S.L.length) return;
+  if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1);
+  if (e.key === " " && S.synced) { e.preventDefault(); toggle(); }
+});
+
+/* ---------- YouTube ---------- */
+async function findVideo(t){
+  const q = `${t.artist} ${t.title}`, link = $("ytLink"), eb = $("embedBtn");
+  link.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(q); eb.hidden = true;
+  let id = null;
+  if (YT_API_KEY) { try { id = (await json(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&q=${encodeURIComponent(q)}&key=${YT_API_KEY}`)).items?.[0]?.id?.videoId; } catch {} }
+  for (const base of PIPED) {
+    if (id) break;
+    try { const c = new AbortController(), to = setTimeout(() => c.abort(), 5000);
+      const u = (await json(`${base}/search?q=${encodeURIComponent(q)}&filter=music_songs`, {signal:c.signal})).items?.[0]?.url || ""; clearTimeout(to);
+      id = (u.match(/v=([\w-]{11})/) || [])[1] || null; } catch {}
+  }
+  if (!id || t !== S.cur) return;
+  link.href = "https://www.youtube.com/watch?v=" + id;
+  if (location.protocol === "file:") return; // embeds fail with Error 153 on file:// pages; serve over http://localhost
+  eb.hidden = false;
+  eb.onclick = () => { $("yt").src = `https://www.youtube.com/embed/${id}?rel=0`; $("yt").hidden = false; eb.hidden = true; };
+}
+
+/* ---------- personalise ---------- */
+const FONTS = [
+  {n:"Newsreader", f:"'Newsreader',Georgia,serif", s:"italic", w:400},
+  {n:"Bricolage", f:"'Bricolage Grotesque',system-ui,sans-serif", s:"normal", w:800},
+  {n:"Caveat", f:"'Caveat',cursive", s:"normal", w:600},
+  {n:"Playfair", f:"'Playfair Display',Georgia,serif", s:"italic", w:500},
+  {n:"Space Mono", f:"'Space Mono',monospace", s:"normal", w:400},
+  {n:"Pacifico", f:"'Pacifico',cursive", s:"normal", w:400}];
+const ACC = ["#7B5CFF","#FF4F87","#1FBF93","#D98A00"];
+const DEF = {font:0, size:100, lh:155, align:"left", acc:0, theme:"auto", sweep:true, calm:false};
+let P = {...DEF}; try { Object.assign(P, JSON.parse(localStorage.getItem("hush.prefs") || "{}")); } catch {}
+function applyPrefs(){
+  const r = document.documentElement.style, f = FONTS[P.font] || FONTS[0];
+  r.setProperty("--lfont", f.f); r.setProperty("--lstyle", f.s); r.setProperty("--lw", f.w);
+  r.setProperty("--lscale", P.size/100); r.setProperty("--llh", P.lh/100); r.setProperty("--violet", ACC[P.acc] || ACC[0]);
+  document.documentElement.dataset.theme = P.theme; $("app").classList.toggle("center", P.align === "center");
+  document.body.classList.toggle("calm", P.calm); S.sweep = P.sweep;
+  try { localStorage.setItem("hush.prefs", JSON.stringify(P)); } catch {}
+  if (S.L.length) show(true);
+}
+function buildPanel(){
+  const p = $("panel"); p.replaceChildren();
+  const opts = (arr, on, pick, mk) => { const d = el("div", null, "opts"); arr.forEach((a, i) => { const b = el("button"); b.type = "button"; mk(b, a, i); if (on(a, i)) b.classList.add("on"); b.onclick = () => { pick(a, i); applyPrefs(); buildPanel(); }; d.append(b); }); return d; };
+  const range = (min, max, step, val, fn) => { const i = el("input"); i.type = "range"; Object.assign(i, {min, max, step, value:val}); i.oninput = () => { fn(+i.value); applyPrefs(); }; return i; };
+  const sec = (t, n) => { p.append(el("h3", t), n); };
+  sec("Font", opts(FONTS, (a, i) => i === P.font, (a, i) => P.font = i, (b, a) => { b.textContent = a.n; b.style.fontFamily = a.f; b.style.fontStyle = a.s; }));
+  sec("Text size", range(70, 150, 5, P.size, v => P.size = v));
+  sec("Line spacing", range(120, 220, 5, P.lh, v => P.lh = v));
+  sec("Alignment", opts(["left","center"], a => a === P.align, a => P.align = a, (b, a) => b.textContent = a));
+  sec("Accent", opts(ACC, (a, i) => i === P.acc, (a, i) => P.acc = i, (b, a) => { b.className = "sw"; b.style.background = a; b.setAttribute("aria-label", "Accent " + a); }));
+  sec("Theme", opts(["auto","light","dark"], a => a === P.theme, a => P.theme = a, (b, a) => b.textContent = a));
+  sec("Motion", opts([["Word-by-word fill","sweep"],["Calm (no decor animation)","calm"]], a => P[a[1]], a => P[a[1]] = !P[a[1]], (b, a) => b.textContent = a[0]));
+  const reset = el("button", "Reset to defaults"); reset.type = "button"; reset.style.cssText = "margin-top:16px;text-decoration:underline;font-size:14px";
+  reset.onclick = () => { P = {...DEF}; applyPrefs(); buildPanel(); }; p.append(reset);
+}
+$("gear").onclick = () => { $("panel").hidden = !$("panel").hidden; if (!$("panel").hidden) buildPanel(); };
+document.addEventListener("click", e => { if (!$("panel").hidden && !e.composedPath().some(n => n.id === "panel" || n.id === "gear")) $("panel").hidden = true; });
+addEventListener("keydown", e => { if (e.key === "Escape") $("panel").hidden = true; });
+addEventListener("resize", () => S.L.length && show(true));
+applyPrefs();
+if (document.fonts) document.fonts.ready.then(() => S.L.length && show(true));
+</script>
+</body>
+</html>
